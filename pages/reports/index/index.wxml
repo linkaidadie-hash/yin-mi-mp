@@ -1,0 +1,79 @@
+<!-- pages/reports/index/index.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">开始日期</view>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartChange">
+        <view class="picker-value">{{startDate}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">结束日期</view>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndChange">
+        <view class="picker-value">{{endDate}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab {{activeTab === 'daily' ? 'active' : ''}}" bindtap="switchTab" data-tab="daily">日报</view>
+    <view class="tab {{activeTab === 'product' ? 'active' : ''}}" bindtap="switchTab" data-tab="product">商品排行</view>
+    <view class="tab {{activeTab === 'customer' ? 'active' : ''}}" bindtap="switchTab" data-tab="customer">客户排行</view>
+    <view class="tab {{activeTab === 'profit' ? 'active' : ''}}" bindtap="switchTab" data-tab="profit">利润</view>
+    <view class="tab {{activeTab === 'arap' ? 'active' : ''}}" bindtap="switchTab" data-tab="arap">应收应付</view>
+    <view class="tab {{activeTab === 'cash' ? 'active' : ''}}" bindtap="switchTab" data-tab="cash">现金流水</view>
+  </view>
+
+  <!-- 日报 -->
+  <block wx:if="{{activeTab === 'daily'}}">
+    <view class="card" wx:for="{{dailyList}}" wx:key="sale_date">
+      <view class="row-between"><text>{{item.sale_date}}</text><text>{{item.order_count}}单</text></view>
+      <view class="row-between"><text class="price">¥{{item.total_amount}}</text><text>欠款 ¥{{item.owe_amount}}</text></view>
+    </view>
+    <view class="empty" wx:if="{{dailyList.length === 0}}">暂无数据</view>
+  </block>
+
+  <!-- 商品排行 -->
+  <block wx:if="{{activeTab === 'product'}}">
+    <view class="card" wx:for="{{productRank}}" wx:key="code">
+      <view class="row-between"><text>{{index + 1}}. {{item.name}}</text><text class="price">¥{{item.total_amount}}</text></view>
+      <view class="row-between"><text class="muted">{{item.code}}</text><text class="muted">{{item.total_qty}}件</text></view>
+    </view>
+    <view class="empty" wx:if="{{productRank.length === 0}}">暂无数据</view>
+  </block>
+
+  <!-- 客户排行 -->
+  <block wx:if="{{activeTab === 'customer'}}">
+    <view class="card" wx:for="{{customerRank}}" wx:key="name">
+      <view class="row-between"><text>{{index + 1}}. {{item.name}}</text><text class="price">¥{{item.total_amount}}</text></view>
+      <view class="row-between"><text class="muted">已付 ¥{{item.total_paid}}</text><text class="muted">欠款 ¥{{item.total_owe}}</text></view>
+    </view>
+    <view class="empty" wx:if="{{customerRank.length === 0}}">暂无数据</view>
+  </block>
+
+  <!-- 利润 -->
+  <block wx:if="{{activeTab === 'profit'}}">
+    <view class="card" wx:for="{{profitList}}" wx:key="code">
+      <view class="row-between"><text>{{item.name}}</text><text class="price">利润 ¥{{item.total_profit}}</text></view>
+      <view class="row-between"><text class="muted">销售 ¥{{item.total_sales}}</text><text class="muted">成本 ¥{{item.total_cost}}</text></view>
+    </view>
+    <view class="empty" wx:if="{{profitList.length === 0}}">暂无数据</view>
+  </block>
+
+  <!-- 应收应付 -->
+  <block wx:if="{{activeTab === 'arap'}}">
+    <view class="card">
+      <view class="row-between big"><text>应收欠款</text><text class="price">¥{{arap.total_receivable}}</text></view>
+      <view class="row-between big"><text>应付欠款</text><text>¥{{arap.total_payable}}</text></view>
+    </view>
+  </block>
+
+  <!-- 现金流水 -->
+  <block wx:if="{{activeTab === 'cash'}}">
+    <view class="card" wx:for="{{cashList}}" wx:key="pay_date">
+      <view class="row-between"><text>{{item.pay_date}}</text></view>
+      <view class="row-between"><text class="tag-green">收 ¥{{item.receive}}</text><text class="tag-red">付 ¥{{item.pay}}</text></view>
+    </view>
+    <view class="empty" wx:if="{{cashList.length === 0}}">暂无数据</view>
+  </block>
+</view>

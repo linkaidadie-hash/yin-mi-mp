@@ -1,0 +1,64 @@
+<!-- pages/payments/list/list.wxml -->
+<view class="container">
+  <view class="summary-bar">
+    <view class="summary-item">
+      <view class="summary-label">总收款</view>
+      <view class="summary-value price">¥{{totalReceive}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">总付款</view>
+      <view class="summary-value">¥{{totalPay}}</view>
+    </view>
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id">
+      <view class="pay-header">
+        <text class="pay-no">{{item.payment_no}}</text>
+        <text class="tag {{item.type === 'receive' ? 'tag-green' : 'tag-orange'}}">{{item.type === 'receive' ? '收款' : '付款'}}</text>
+      </view>
+      <view class="pay-info">
+        <text>{{item.remark || '-'}}</text>
+        <text class="price">¥{{item.amount}}</text>
+      </view>
+      <view class="pay-footer">
+        <text>{{item.method === 'cash' ? '现金' : item.method === 'wechat' ? '微信' : item.method === 'bank' ? '银行' : '其他'}}</text>
+        <text class="pay-date">{{item.pay_date}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无收付款记录</view>
+</view>
+
+<view class="fab" bindtap="showAction">+</view>
+
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">{{modalType === 'receive' ? '收款登记' : '付款登记'}}</view>
+    <view class="form-group">
+      <view class="form-label">{{modalType === 'receive' ? '客户' : '供应商'}}</view>
+      <view class="picker-value" bindtap="pickTarget">{{targetName || '点击选择'}}</view>
+    </view>
+    <view class="form-group">
+      <view class="form-label">金额</view>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountInput" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">收款方式</view>
+      <picker range="{{methods}}" value="{{methodIndex}}" bindchange="onMethodChange">
+        <view class="picker-value">{{methods[methodIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{payDate}}" bindchange="onDateChange">
+        <view class="picker-value">{{payDate}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">备注</view>
+      <input class="form-input" placeholder="备注" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+    <button class="btn-primary" bindtap="onSubmit" loading="{{submitting}}">确认</button>
+  </view>
+</view>

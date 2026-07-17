@@ -1,0 +1,80 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 汇总卡片 -->
+  <view class="summary-bar">
+    <view class="summary-item">
+      <view class="summary-label">今日销售额</view>
+      <view class="summary-value price">¥{{todayAmount}}</view>
+      <view class="summary-label">{{todayCount}}单</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">本月销售额</view>
+      <view class="summary-value">¥{{monthAmount}}</view>
+      <view class="summary-label">{{monthCount}}单</view>
+    </view>
+  </view>
+
+  <view class="summary-bar">
+    <view class="summary-item">
+      <view class="summary-label">应收欠款</view>
+      <view class="summary-value price">¥{{receivable}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">应付欠款</view>
+      <view class="summary-value">¥{{payable}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">低库存预警</view>
+      <view class="summary-value {{lowStockCount > 0 ? 'price' : ''}}">{{lowStockCount}}</view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="card">
+    <view class="card-title">快捷操作</view>
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goSales">
+        <view class="quick-icon">🧾</view>
+        <text>销售开单</text>
+      </view>
+      <view class="quick-item" bindtap="goPurchase">
+        <view class="quick-icon">📥</view>
+        <text>采购入库</text>
+      </view>
+      <view class="quick-item" bindtap="goPayment">
+        <view class="quick-icon">💰</view>
+        <text>收付款</text>
+      </view>
+      <view class="quick-item" bindtap="goProducts">
+        <view class="quick-icon">📦</view>
+        <text>商品管理</text>
+      </view>
+      <view class="quick-item" bindtap="goCustomers">
+        <view class="quick-icon">👥</view>
+        <text>客户管理</text>
+      </view>
+      <view class="quick-item" bindtap="goStock">
+        <view class="quick-icon">🏪</view>
+        <text>库存查询</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日订单 -->
+  <view class="card">
+    <view class="card-title">最近销售单</view>
+    <block wx:if="{{recentOrders.length > 0}}">
+      <view class="list-item" wx:for="{{recentOrders}}" wx:key="_id" bindtap="goOrderDetail" data-id="{{item._id}}">
+        <view>
+          <view class="order-no">{{item.order_no}}</view>
+          <view class="order-customer">{{item.customer_name || '散客'}}</view>
+        </view>
+        <view class="order-amount">
+          <view class="price">¥{{item.total_amount}}</view>
+          <view class="tag {{item.status === 'confirmed' ? 'tag-green' : 'tag-red'}}">{{item.status === 'confirmed' ? '已确认' : '已作废'}}</view>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无销售单</view>
+  </view>
+</view>

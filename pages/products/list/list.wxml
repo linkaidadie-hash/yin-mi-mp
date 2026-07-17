@@ -1,0 +1,44 @@
+<!-- pages/products/list/list.wxml -->
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索商品名称/货号/条码" value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+  </view>
+
+  <view class="summary-bar">
+    <view class="summary-item">
+      <view class="summary-label">商品总数</view>
+      <view class="summary-value">{{total}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">低库存</view>
+      <view class="summary-value {{lowCount > 0 ? 'price' : ''}}">{{lowCount}}</view>
+    </view>
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="goEdit" data-id="{{item._id}}">
+      <view class="prod-header">
+        <text class="prod-name">{{item.name}}</text>
+        <text class="tag {{item.is_active ? 'tag-green' : 'tag-red'}}">{{item.is_active ? '启用' : '停用'}}</text>
+      </view>
+      <view class="prod-info">
+        <text>货号: {{item.code}}</text>
+        <text wx:if="{{item.barcode}}">条码: {{item.barcode}}</text>
+      </view>
+      <view class="prod-info">
+        <text>分类: {{item.category || '-'}}</text>
+        <text>规格: {{item.spec || '-'}}</text>
+      </view>
+      <view class="prod-footer">
+        <view>
+          <text class="price-small">售价 ¥{{item.sale_price}}</text>
+          <text class="prod-stock {{item.is_low ? 'price-small' : ''}}">  库存 {{item.current_qty}}{{item.unit}}</text>
+        </view>
+        <text wx:if="{{item.is_low}}" class="tag tag-red">低库存</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无商品</view>
+</view>
+
+<view class="fab" bindtap="goAdd">+</view>

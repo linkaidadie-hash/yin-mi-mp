@@ -1,0 +1,19 @@
+/* pages/customers/list/list.wxss */
+.cust-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.cust-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.cust-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999;
+}

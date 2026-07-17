@@ -1,0 +1,49 @@
+<!-- pages/statement/supplier/supplier.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">选择供应商</view>
+      <view class="picker-value {{supplierId ? '' : 'placeholder'}}" bindtap="pickSupplier">{{supplierName || '点击选择供应商'}}</view>
+    </view>
+    <view class="form-group">
+      <view class="form-label">开始日期</view>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartChange"><view class="picker-value">{{startDate}}</view></picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">结束日期</view>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndChange"><view class="picker-value">{{endDate}}</view></picker>
+    </view>
+    <button class="btn-primary" bindtap="generate" loading="{{loading}}">生成对账单</button>
+  </view>
+
+  <block wx:if="{{result}}">
+    <view class="card">
+      <view class="stmt-title">{{result.supplier.name}}</view>
+      <view class="row-between"><text>电话</text><text>{{result.supplier.phone || '-'}}</text></view>
+      <view class="row-between"><text>当前应付</text><text class="price">¥{{result.balance}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="stmt-section">采购明细</view>
+      <view class="stmt-item" wx:for="{{result.purchases}}" wx:key="_id">
+        <view class="row-between"><text>{{item.order_no}}</text><text class="price">¥{{item.total_amount}}</text></view>
+        <view class="row-between muted"><text>{{item.order_date}}</text><text>欠款 ¥{{item.owe_amount}}</text></view>
+      </view>
+      <view class="empty" wx:if="{{result.purchases.length === 0}}">无采购记录</view>
+    </view>
+
+    <view class="card">
+      <view class="stmt-section">付款记录</view>
+      <view class="stmt-item" wx:for="{{result.payments}}" wx:key="_id">
+        <view class="row-between"><text>{{item.payment_no}}</text><text class="price">¥{{item.amount}}</text></view>
+        <view class="row-between muted"><text>{{item.pay_date}}</text><text>{{item.method}}</text></view>
+      </view>
+      <view class="empty" wx:if="{{result.payments.length === 0}}">无付款记录</view>
+    </view>
+
+    <view class="card">
+      <view class="row-between big"><text>采购总额</text><text class="price">¥{{result.totalPurchase}}</text></view>
+      <view class="row-between big"><text>已付总额</text><text>¥{{result.totalPaid}}</text></view>
+    </view>
+  </block>
+</view>

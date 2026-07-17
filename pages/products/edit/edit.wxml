@@ -1,0 +1,62 @@
+<!-- pages/products/edit/edit.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">货号 *</view>
+      <input class="form-input" placeholder="如 P001" value="{{form.code}}" bindinput="onInput" data-field="code" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">条码</view>
+      <input class="form-input" placeholder="可扫码填写" value="{{form.barcode}}" bindinput="onInput" data-field="barcode" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">商品名称 *</view>
+      <input class="form-input" placeholder="商品名称" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">分类</view>
+      <input class="form-input" placeholder="如 食品/日用" value="{{form.category}}" bindinput="onInput" data-field="category" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">规格型号</view>
+      <input class="form-input" placeholder="如 500ml/箱装" value="{{form.spec}}" bindinput="onInput" data-field="spec" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">单位</view>
+      <input class="form-input" placeholder="件/箱/瓶" value="{{form.unit}}" bindinput="onInput" data-field="unit" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">进价</view>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{form.cost_price}}" bindinput="onInput" data-field="cost_price" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">售价</view>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{form.sale_price}}" bindinput="onInput" data-field="sale_price" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">批发价</view>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{form.wholesale_price}}" bindinput="onInput" data-field="wholesale_price" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">库存下限</view>
+      <input class="form-input" type="number" placeholder="低于此值预警" value="{{form.stock_min}}" bindinput="onInput" data-field="stock_min" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">库存上限</view>
+      <input class="form-input" type="number" placeholder="0表示不限" value="{{form.stock_max}}" bindinput="onInput" data-field="stock_max" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">备注</view>
+      <input class="form-input" placeholder="备注信息" value="{{form.remark}}" bindinput="onInput" data-field="remark" />
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="onSave" loading="{{saving}}">保存</button>
+  <button wx:if="{{isEdit}}" class="btn-danger" bindtap="onDelete" style="margin-top: 20rpx;">停用商品</button>
+</view>

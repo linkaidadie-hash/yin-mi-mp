@@ -1,0 +1,102 @@
+/* pages/sales/create/create.wxss */
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.add-btn {
+  color: #1890ff;
+  font-size: 28rpx;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  padding: 12rpx 0;
+}
+
+.placeholder {
+  color: #ccc;
+}
+
+.item-row {
+  border-bottom: 1rpx solid #f0f0f0;
+  padding: 20rpx 0;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.item-del {
+  font-size: 24rpx;
+  color: #ff4d4f;
+}
+
+.item-info {
+  display: flex;
+  gap: 40rpx;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.item-edit {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.qty-group {
+  flex: 1;
+}
+
+.qty-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.qty-input {
+  background: #f5f5f5;
+  border-radius: 6rpx;
+  padding: 8rpx 12rpx;
+  font-size: 26rpx;
+}
+
+.item-amount {
+  text-align: right;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+}
+
+.total-card {
+  background: #fffbe6;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8rpx 0;
+  font-size: 26rpx;
+}
+
+.total-row.final {
+  border-top: 1rpx solid #eee;
+  margin-top: 8rpx;
+  padding-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}

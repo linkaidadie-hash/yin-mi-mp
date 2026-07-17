@@ -1,0 +1,85 @@
+/* pages/purchases/detail/detail.wxss */
+.order-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.order-no {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8rpx 0;
+  font-size: 26rpx;
+}
+
+.detail-row text:first-child {
+  color: #999;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.item-header {
+  display: flex;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #eee;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.item-row {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 24rpx;
+  align-items: center;
+}
+
+.col-name {
+  flex: 2;
+}
+
+.col-qty {
+  flex: 1;
+  text-align: center;
+}
+
+.col-price {
+  flex: 1;
+  text-align: right;
+}
+
+.col-amount {
+  flex: 1;
+  text-align: right;
+}
+
+.item-spec {
+  display: block;
+  font-size: 20rpx;
+  color: #ccc;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8rpx 0;
+  font-size: 26rpx;
+}
+
+.total-row.final {
+  border-top: 1rpx solid #eee;
+  margin-top: 8rpx;
+  padding-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}

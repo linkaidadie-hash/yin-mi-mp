@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/products/list/list",
+    "pages/products/edit/edit",
+    "pages/customers/list/list",
+    "pages/customers/edit/edit",
+    "pages/suppliers/list/list",
+    "pages/suppliers/edit/edit",
+    "pages/sales/create/create",
+    "pages/sales/list/list",
+    "pages/sales/detail/detail",
+    "pages/purchases/create/create",
+    "pages/purchases/list/list",
+    "pages/purchases/detail/detail",
+    "pages/stock/list/list",
+    "pages/stock/records/records",
+    "pages/payments/list/list",
+    "pages/reports/index/index",
+    "pages/statement/customer/customer",
+    "pages/statement/supplier/supplier",
+    "pages/settings/index/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "商贸管账",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/sales/list/list",
+        "text": "销售",
+        "iconPath": "images/sales.png",
+        "selectedIconPath": "images/sales-active.png"
+      },
+      {
+        "pagePath": "pages/stock/list/list",
+        "text": "库存",
+        "iconPath": "images/stock.png",
+        "selectedIconPath": "images/stock-active.png"
+      },
+      {
+        "pagePath": "pages/reports/index/index",
+        "text": "报表",
+        "iconPath": "images/report.png",
+        "selectedIconPath": "images/report-active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,26 @@
+<!-- pages/purchases/list/list.wxml -->
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索单号/供应商" value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.order_no}}</text>
+        <text class="tag tag-green">{{item.status === 'confirmed' ? '已确认' : '已作废'}}</text>
+      </view>
+      <view class="order-info">
+        <text>{{item.supplier_name || '无供应商'}}</text>
+        <text class="price">¥{{item.total_amount}}</text>
+      </view>
+      <view class="order-footer">
+        <text class="order-date">{{item.order_date}}</text>
+        <text wx:if="{{item.owe_amount > 0}}" class="tag tag-orange">欠款 ¥{{item.owe_amount}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无采购单</view>
+</view>
+
+<view class="fab" bindtap="goCreate">+</view>

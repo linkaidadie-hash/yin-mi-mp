@@ -1,0 +1,43 @@
+<!-- pages/customers/edit/edit.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">客户名称 *</view>
+      <input class="form-input" placeholder="客户名称" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">联系人</view>
+      <input class="form-input" placeholder="联系人" value="{{form.contact}}" bindinput="onInput" data-field="contact" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">手机号</view>
+      <input class="form-input" type="number" placeholder="手机号" value="{{form.phone}}" bindinput="onInput" data-field="phone" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">地址</view>
+      <input class="form-input" placeholder="地址" value="{{form.address}}" bindinput="onInput" data-field="address" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">客户等级</view>
+      <picker mode="selector" range="{{levelOptions}}" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="form-input picker-value">{{levelOptions[levelIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">价格类型</view>
+      <picker mode="selector" range="{{priceTypeOptions}}" value="{{priceTypeIndex}}" bindchange="onPriceTypeChange">
+        <view class="form-input picker-value">{{priceTypeOptions[priceTypeIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">备注</view>
+      <input class="form-input" placeholder="备注信息" value="{{form.remark}}" bindinput="onInput" data-field="remark" />
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="onSave" loading="{{saving}}">保存</button>
+  <button wx:if="{{isEdit}}" class="btn-danger" bindtap="onDelete" style="margin-top: 20rpx;">停用客户</button>
+</view>

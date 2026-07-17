@@ -1,0 +1,22 @@
+<!-- pages/suppliers/list/list.wxml -->
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索名字/手机" value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="onItemTap" data-id="{{item._id}}">
+      <view class="sup-header">
+        <text class="sup-name">{{item.name}}</text>
+        <text class="price-small" wx:if="{{item.balance > 0}}">应付 ¥{{item.balance}}</text>
+      </view>
+      <view class="sup-info">
+        <text>{{item.contact || ''}}</text>
+        <text>{{item.phone || '无手机'}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无供应商</view>
+</view>
+
+<view class="fab" bindtap="goAdd">+</view>

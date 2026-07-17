@@ -1,0 +1,22 @@
+<!-- pages/customers/list/list.wxml -->
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索名字/手机" value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="onItemTap" data-id="{{item._id}}">
+      <view class="cust-header">
+        <text class="cust-name">{{item.name}}</text>
+        <text class="tag {{item.level === 'VIP' ? 'tag-red' : item.level === '会员' ? 'tag-blue' : 'tag-green'}}">{{item.level}}</text>
+      </view>
+      <view class="cust-info">
+        <text>{{item.phone || '无手机'}}</text>
+        <text class="price-small" wx:if="{{item.balance > 0}}">欠款 ¥{{item.balance}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无客户</view>
+</view>
+
+<view class="fab" bindtap="goAdd">+</view>

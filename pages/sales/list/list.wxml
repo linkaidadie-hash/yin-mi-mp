@@ -1,0 +1,26 @@
+<!-- pages/sales/list/list.wxml -->
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索订单号/客户" value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.order_no}}</text>
+        <text class="tag {{item.status === 'confirmed' ? 'tag-green' : 'tag-red'}}">{{item.status === 'confirmed' ? '已确认' : '已作废'}}</text>
+      </view>
+      <view class="order-info">
+        <text>{{item.customer_name || '散客'}}</text>
+        <text class="price">¥{{item.total_amount}}</text>
+      </view>
+      <view class="order-footer">
+        <text class="order-date">{{item.order_date}}</text>
+        <text wx:if="{{item.owe_amount > 0}}" class="tag tag-orange">欠款 ¥{{item.owe_amount}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无销售单</view>
+</view>
+
+<view class="fab" bindtap="goCreate">+</view>

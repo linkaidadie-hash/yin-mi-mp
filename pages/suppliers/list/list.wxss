@@ -1,0 +1,19 @@
+/* pages/suppliers/list/list.wxss */
+.sup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.sup-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.sup-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999;
+}

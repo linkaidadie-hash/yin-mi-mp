@@ -1,0 +1,55 @@
+<!-- pages/settings/index/index.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="setting-header">
+      <view class="avatar">{{userInfo.name ? userInfo.name[0] : '?'}}</view>
+      <view>
+        <view class="user-name">{{userInfo.name || '未登录'}}</view>
+        <view class="user-role">{{roleMap[userInfo.role] || '-'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-item" bindtap="goProducts">
+      <text>📦 商品管理</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="goCustomers">
+      <text>👥 客户管理</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="goSuppliers">
+      <text>🏭 供应商管理</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="goPurchases">
+      <text>📥 采购台账</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="goPayments">
+      <text>💰 收付款</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-item" bindtap="goStatementCustomer">
+      <text>📋 客户对账</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="goStatementSupplier">
+      <text>📋 供应商对账</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card about">
+    <view class="about-title">关于</view>
+    <view class="about-text">商贸管账 v1.0</view>
+    <view class="about-text">基于微信小程序 + 云开发</view>
+    <view class="about-text">原系统: Electron + Vue 3 + SQLite</view>
+  </view>
+
+  <button class="btn-danger" bindtap="onLogout">退出登录</button>
+</view>

@@ -1,0 +1,5 @@
+/* pages/customers/edit/edit.wxss */
+.picker-value {
+  font-size: 28rpx;
+  padding: 16rpx 20rpx;
+}

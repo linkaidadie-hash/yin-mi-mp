@@ -1,0 +1,85 @@
+<!-- pages/sales/create/create.wxml -->
+<view class="container">
+  <!-- 客户选择 -->
+  <view class="card" bindtap="pickCustomer">
+    <view class="form-label">客户</view>
+    <view class="picker-value {{customer ? '' : 'placeholder'}}">{{customer ? customer.name : '点击选择客户（可选）'}}</view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="card">
+    <view class="card-title-row">
+      <text class="card-title">商品明细</text>
+      <text class="add-btn" bindtap="addProduct">+ 添加</text>
+    </view>
+
+    <block wx:if="{{items.length > 0}}">
+      <view class="item-row" wx:for="{{items}}" wx:key="index">
+        <view class="item-header">
+          <text class="item-name">{{item.product_name}}</text>
+          <text class="item-del" bindtap="removeItem" data-index="{{index}}">删除</text>
+        </view>
+        <view class="item-info">
+          <text>货号: {{item.product_code}}</text>
+          <text>{{item.unit}}</text>
+        </view>
+        <view class="item-edit">
+          <view class="qty-group">
+            <text class="qty-label">数量</text>
+            <input class="qty-input" type="digit" value="{{item.quantity}}" bindinput="onQtyInput" data-index="{{index}}" />
+          </view>
+          <view class="qty-group">
+            <text class="qty-label">单价</text>
+            <input class="qty-input" type="digit" value="{{item.unit_price}}" bindinput="onPriceInput" data-index="{{index}}" />
+          </view>
+          <view class="qty-group">
+            <text class="qty-label">折扣%</text>
+            <input class="qty-input" type="digit" value="{{item.discount_pct}}" bindinput="onDiscountInput" data-index="{{index}}" />
+          </view>
+        </view>
+        <view class="item-amount">
+          金额: <text class="price">¥{{item.amount}}</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>请添加商品</view>
+  </view>
+
+  <!-- 结算 -->
+  <view class="card">
+    <view class="form-group">
+      <view class="form-label">备注</view>
+      <input class="form-input" placeholder="备注" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">折扣金额</view>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{discountAmount}}" bindinput="onDiscountAmountInput" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">实收金额</view>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{paidAmount}}" bindinput="onPaidInput" />
+    </view>
+  </view>
+
+  <!-- 合计 -->
+  <view class="card total-card">
+    <view class="total-row">
+      <text>商品总额</text>
+      <text class="price">¥{{totalAmount}}</text>
+    </view>
+    <view class="total-row">
+      <text>折扣</text>
+      <text>-¥{{discountAmount || '0'}}</text>
+    </view>
+    <view class="total-row">
+      <text>实收</text>
+      <text>¥{{paidAmount || '0'}}</text>
+    </view>
+    <view class="total-row final">
+      <text>欠款</text>
+      <text class="price">¥{{oweAmount}}</text>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="onSubmit" loading="{{submitting}}">确认开单</button>
+</view>
