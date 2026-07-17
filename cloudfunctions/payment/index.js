@@ -14,6 +14,14 @@ exports.main = async (event, context) => {
   }
 }
 
+function genNo(prefix) {
+  const now = new Date()
+  const d = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`
+  const t = `${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`
+  const rand = String(Math.floor(Math.random()*1000)).padStart(3,'0')
+  return `${prefix}-${d}-${t}-${rand}`
+}
+
 async function listPayments(event) {
   const { type, startDate, endDate, page = 1, pageSize = 50 } = event
   let where = {}
@@ -34,12 +42,11 @@ async function listPayments(event) {
 async function receivePayment(event) {
   const { customerId, amount, method, payDate, remark } = event
   const now = new Date()
-  const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`
-  const rand = String(Math.floor(Math.random()*1000)).padStart(3,'0')
+  const paymentNo = genNo('PY')
 
   const res = await db.collection('payments').add({
     data: {
-      payment_no: `PY-${dateStr}-${rand}`,
+      payment_no: paymentNo,
       type: 'receive',
       customer_id: customerId,
       amount: Number(amount),
@@ -50,25 +57,22 @@ async function receivePayment(event) {
     }
   })
 
-  // 扣减客户欠款
-  const custRes = await db.collection('customers').doc(customerId).get()
-  const oldBalance = custRes.data.balance || 0
+  // 原子扣减客户欠款
   await db.collection('customers').doc(customerId).update({
-    data: { balance: Math.max(0, oldBalance - Number(amount)) }
+    data: { balance: _.inc(-Number(amount)) }
   })
 
-  return { code: 0, data: { id: res._id, payment_no: `PY-${dateStr}-${rand}` } }
+  return { code: 0, data: { id: res._id, payment_no: paymentNo } }
 }
 
 async function paySupplier(event) {
   const { supplierId, amount, method, payDate, remark } = event
   const now = new Date()
-  const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`
-  const rand = String(Math.floor(Math.random()*1000)).padStart(3,'0')
+  const paymentNo = genNo('PY')
 
   const res = await db.collection('payments').add({
     data: {
-      payment_no: `PY-${dateStr}-${rand}`,
+      payment_no: paymentNo,
       type: 'pay',
       supplier_id: supplierId,
       amount: Number(amount),
@@ -79,12 +83,10 @@ async function paySupplier(event) {
     }
   })
 
-  // 扣减供应商应付
-  const supRes = await db.collection('suppliers').doc(supplierId).get()
-  const oldBalance = supRes.data.balance || 0
+  // 原子扣减供应商应付
   await db.collection('suppliers').doc(supplierId).update({
-    data: { balance: Math.max(0, oldBalance - Number(amount)) }
+    data: { balance: _.inc(-Number(amount)) }
   })
 
-  return { code: 0, data: { id: res._id, payment_no: `PY-${dateStr}-${rand}` } }
+  return { code: 0, data: { id: res._id, payment_no: paymentNo } }
 }

@@ -14,12 +14,18 @@ exports.main = async (event, context) => {
   }
 }
 
+function genOrderNo(prefix) {
+  const now = new Date()
+  const d = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`
+  const t = `${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`
+  const rand = String(Math.floor(Math.random()*1000)).padStart(3,'0')
+  return `${prefix}-${d}-${t}-${rand}`
+}
+
 async function createPurchase(event) {
   const { order } = event
   const now = new Date()
-  const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`
-  const rand = String(Math.floor(Math.random()*1000)).padStart(3,'0')
-  const orderNo = `PO-${dateStr}-${rand}`
+  const orderNo = genOrderNo('PO')
 
   const res = await db.collection('purchase_orders').add({
     data: {
@@ -54,10 +60,9 @@ async function createPurchase(event) {
     const stockRes = await db.collection('stock_records').where({ product_id: item.product_id }).get()
     stockRes.data.forEach(r => { currentQty += (r.quantity || 0) })
 
-    const stRand = String(Math.floor(Math.random()*1000)).padStart(3,'0')
     await db.collection('stock_records').add({
       data: {
-        record_no: `ST-${dateStr}-${stRand}`,
+        record_no: genOrderNo('ST'),
         product_id: item.product_id,
         warehouse_id: 1,
         type: 'in',
@@ -72,12 +77,10 @@ async function createPurchase(event) {
     })
   }
 
-  // 更新供应商应付
-  if (order.owe_amount > 0 && order.supplier_id) {
-    const supRes = await db.collection('suppliers').doc(order.supplier_id).get()
-    const oldBalance = supRes.data.balance || 0
+  // 原子更新供应商应付
+  if (Number(order.owe_amount) > 0 && order.supplier_id) {
     await db.collection('suppliers').doc(order.supplier_id).update({
-      data: { balance: oldBalance + Number(order.owe_amount) }
+      data: { balance: _.inc(Number(order.owe_amount)) }
     })
   }
 
@@ -87,10 +90,12 @@ async function createPurchase(event) {
 async function listPurchases(event) {
   const { startDate, endDate, supplierId, status, page = 1, pageSize = 20 } = event
   let where = {}
-  if (startDate) where.order_date = _.gte(new Date(startDate))
-  if (endDate) {
-    const end = new Date(endDate + ' 23:59:59')
-    where.order_date = _.and([_.gte(new Date(startDate || '2000-01-01')), _.lte(end)])
+  if (startDate && endDate) {
+    where.order_date = _.and([_.gte(new Date(startDate)), _.lte(new Date(endDate + ' 23:59:59'))])
+  } else if (startDate) {
+    where.order_date = _.gte(new Date(startDate))
+  } else if (endDate) {
+    where.order_date = _.lte(new Date(endDate + ' 23:59:59'))
   }
   if (supplierId) where.supplier_id = supplierId
   if (status) where.status = status

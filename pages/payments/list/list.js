@@ -10,7 +10,20 @@ Page({
     payDate: todayStr(), remark: '', submitting: false
   },
 
-  onShow() { this.loadList() },
+  onShow() {
+    // 检查选择回来的客户/供应商
+    const cust = wx.getStorageSync('selectedCustomer')
+    if (cust) {
+      this.setData({ targetId: cust._id, targetName: cust.name })
+      wx.removeStorageSync('selectedCustomer')
+    }
+    const sup = wx.getStorageSync('selectedSupplier')
+    if (sup) {
+      this.setData({ targetId: sup._id, targetName: sup.name })
+      wx.removeStorageSync('selectedSupplier')
+    }
+    this.loadList()
+  },
 
   async loadList() {
     try {
@@ -38,20 +51,7 @@ Page({
     wx.navigateTo({ url })
   },
 
-  onShow() {
-    // 检查选择回来的客户/供应商
-    const cust = wx.getStorageSync('selectedCustomer')
-    if (cust) {
-      this.setData({ targetId: cust._id, targetName: cust.name })
-      wx.removeStorageSync('selectedCustomer')
-    }
-    const sup = wx.getStorageSync('selectedSupplier')
-    if (sup) {
-      this.setData({ targetId: sup._id, targetName: sup.name })
-      wx.removeStorageSync('selectedSupplier')
-    }
-    this.loadList()
-  },
+
 
   onAmountInput(e) { this.setData({ amount: e.detail.value }) },
   onMethodChange(e) { this.setData({ methodIndex: e.detail.value }) },

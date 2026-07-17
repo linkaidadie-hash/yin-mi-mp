@@ -77,14 +77,12 @@ async function listRecords(event) {
   let where = {}
   if (productId) where.product_id = productId
   if (type) where.type = type
-  if (startDate || endDate) {
-    const dateCond = {}
-    if (startDate) dateCond.$gte = new Date(startDate)
-    if (endDate) dateCond.$lte = new Date(endDate + ' 23:59:59')
-    where.created_at = dateCond.$gte ? _.gte(new Date(startDate)) : where.created_at
-    if (startDate && endDate) {
-      where.created_at = _.and([_.gte(new Date(startDate)), _.lte(new Date(endDate + ' 23:59:59'))])
-    }
+  if (startDate && endDate) {
+    where.created_at = _.and([_.gte(new Date(startDate)), _.lte(new Date(endDate + ' 23:59:59'))])
+  } else if (startDate) {
+    where.created_at = _.gte(new Date(startDate))
+  } else if (endDate) {
+    where.created_at = _.lte(new Date(endDate + ' 23:59:59'))
   }
   const countRes = await db.collection('stock_records').where(where).count()
   const res = await db.collection('stock_records')

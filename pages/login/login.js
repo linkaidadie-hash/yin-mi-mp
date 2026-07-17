@@ -24,10 +24,9 @@ Page({
       return
     }
 
-    // SHA-256 hash
-    const crypto = require('crypto-js/sha256')
-    const hexEncode = require('crypto-js/enc-hex')
-    const hash = crypto(password).toString(hexEncode)
+    // SHA-256 hash (小程序 npm 构建后用整体 require)
+    const CryptoJS = require('crypto-js')
+    const hash = CryptoJS.SHA256(password).toString()
 
     this.setData({ loading: true })
     try {
